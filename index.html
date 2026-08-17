@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Person - Salman & Muhammad ❤️</title>
+  <meta name="description" content="A magical sparkling website dedicated to a Special Person! Interactive love game for Salman & Muhammad.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Firebase App & Database Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Sparkling Canvas -->
+  <canvas id="sparkleCanvas"></canvas>
+
+  <!-- Page Loader -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-content">
+      <div class="heart-pulse-wrapper">
+        <i class="fa-solid fa-heart heart-pulse"></i>
+        <div class="sparkle-ring"></div>
+      </div>
+      <h1 class="loader-title">Special Person ✨</h1>
+      <p class="loader-subtitle" id="loaderText">Loading magic for Salman & Muhammad...</p>
+      <div class="loader-progress-bg">
+        <div class="loader-progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Website Container -->
+  <div class="app-container">
+
+    <!-- Bright Sparkling Header -->
+    <header class="main-header">
+      <div class="header-logo">
+        <span class="sparkle-icon">✨</span>
+        <h1 class="site-title">Special Person</h1>
+        <span class="badge-tag">Salman ❤️ Muhammad</span>
+      </div>
+      <div class="header-actions">
+        <button id="soundToggleBtn" class="icon-btn" title="Toggle Music/Sound">
+          <i class="fa-solid fa-volume-high" id="soundIcon"></i>
+        </button>
+        <button id="shareBtn" class="icon-btn" title="Share Website">
+          <i class="fa-solid fa-share-nodes"></i>
+        </button>
+        <div class="live-counter">
+          <span class="live-dot"></span>
+          <span id="onlineCount">24 Lovers Live</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Screen Area -->
+    <main class="main-content">
+
+      <!-- LANDING / WELCOME SCREEN -->
+      <section id="welcomeScreen" class="glass-card active-screen">
+        <div class="welcome-badge">
+          <i class="fa-solid fa-crown"></i> Dedicated to My Special Person
+        </div>
+        <div class="hero-image-wrapper sh-logo-wrapper">
+          <img src="assets/sh_logo.png" alt="SH Love Logo" class="hero-img sh-logo-img">
+          <div class="floating-hearts">
+            <span style="--i:1;">💖</span>
+            <span style="--i:2;">✨</span>
+            <span style="--i:3;">🌸</span>
+            <span style="--i:4;">💕</span>
+          </div>
+        </div>
+        <h2 class="welcome-heading">Welcome, My Special Person!</h2>
+        <p class="welcome-desc">
+          Yeh website mere sabse pyare insaan <strong>Salman</strong> ke liye banayi gayi hai. 
+          Kya aap Muhammad ke in 10 pyare aur sachay sawalon ka jawab dene ke liye tayar hain? 😉
+        </p>
+
+        <div class="action-buttons">
+          <button id="startQuizBtn" class="btn btn-primary pulse-btn">
+            <i class="fa-solid fa-heart-circle-check"></i> Game Shuru Karein ✨
+          </button>
+        </div>
+      </section>
+
+      <!-- QUESTION QUIZ SCREEN -->
+      <section id="quizScreen" class="glass-card hidden-screen">
+        <!-- Quiz Progress Bar -->
+        <div class="quiz-header">
+          <div class="question-tracker">
+            Question <span id="currentQNum">1</span> / <span id="totalQNum">10</span>
+          </div>
+          <div class="quiz-progress-track">
+            <div id="quizProgressBar" class="quiz-progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-container">
+          <div class="question-badge" id="questionBadge">Sawall #1 💌</div>
+          <h2 class="question-text" id="questionText">Loading Question...</h2>
+          <p class="question-hint" id="questionHint">Jawab dein aur apna pyaar sabit karein! 💕</p>
+        </div>
+
+        <!-- Options Container -->
+        <div class="options-wrapper" id="optionsWrapper">
+          <button id="opt1Btn" class="option-btn opt-yes">
+            <i class="fa-solid fa-circle-check"></i> <span id="opt1Text">Yes</span>
+          </button>
+          <button id="opt2Btn" class="option-btn opt-no">
+            <i class="fa-solid fa-circle-xmark"></i> <span id="opt2Text">No</span>
+          </button>
+        </div>
+
+        <!-- Funny Trick Notification Toast -->
+        <div id="trickToast" class="trick-toast hidden-toast">
+          <i class="fa-solid fa-face-grin-tease"></i> <span id="trickToastText">No button not allowed! Love pressed YES! 💕</span>
+        </div>
+      </section>
+
+      <!-- RESULTS & CONGRATULATIONS SCREEN -->
+      <section id="resultScreen" class="glass-card hidden-screen">
+        <div class="congratulations-card">
+          <div class="crown-icon">
+            <i class="fa-solid fa-trophy glow-trophy"></i>
+          </div>
+          
+          <h2 class="congrats-title">Congratulations Salman! 🎉✨</h2>
+          <p class="congrats-subtitle">Aapne Muhammad ke saaray sawalon me 100% Love sabit kar diya!</p>
+
+          <!-- Score Box -->
+          <div class="score-box">
+            <span class="score-label">FINAL SCORE</span>
+            <div class="score-value">
+              <span id="finalScoreText">10</span> <span class="score-total">out of 10</span>
+            </div>
+            <div class="score-stars">⭐⭐⭐⭐⭐</div>
+          </div>
+
+          <!-- Special Love Certificate -->
+          <div class="love-certificate">
+            <div class="cert-border">
+              <div class="cert-header">💖 OFFICIAL LOVE CERTIFICATE 💖</div>
+              <h3 class="cert-names">Salman & Muhammad</h3>
+              <p class="cert-body">
+                Yeh tasdeeq ki jaati hai ke <strong>Salman</strong> dunya ke sabse pyare aur special person hain, 
+                aur <strong>Muhammad</strong> se be-had pyaar karte hain!
+              </p>
+              <div class="cert-date" id="certDate">Date: 17th August 2026</div>
+              <div class="cert-stamp">Verified 10/10 Love ❤️</div>
+            </div>
+          </div>
+
+          <!-- User Feedback / Live Entry Form -->
+          <div class="live-entry-box">
+            <h4><i class="fa-solid fa-pen-nib"></i> Live Leaderboard Mein Name Add Karein:</h4>
+            <div class="input-group">
+              <input type="text" id="playerNameInput" value="Salman ❤️" placeholder="Apna Naami Likhain...">
+              <input type="text" id="playerNoteInput" placeholder="Muhammad ke lye pyara sa paigham..." value="Muhammad, I Love You! 💖">
+              <button id="postScoreBtn" class="btn btn-secondary">
+                <i class="fa-solid fa-paper-plane"></i> Submit Live
+              </button>
+            </div>
+          </div>
+
+          <!-- Control Actions -->
+          <div class="action-buttons horizontal">
+            <button id="replayBtn" class="btn btn-outline">
+              <i class="fa-solid fa-rotate-right"></i> Play Again
+            </button>
+            <button id="whatsappShareBtn" class="btn btn-whatsapp">
+              <i class="fa-brands fa-whatsapp"></i> Share result on WhatsApp
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE GLOBAL ACTIVITY / LEADERBOARD BOARD -->
+      <section class="glass-card live-feed-section">
+        <div class="feed-header">
+          <h3><i class="fa-solid fa-globe pulse-icon"></i> Live Game Activity (Dekho Sab Pyar!)</h3>
+          <span class="feed-tag">Realtime Feed</span>
+        </div>
+        <div class="feed-list" id="feedList">
+          <!-- Dynamically populated entries -->
+          <div class="feed-item skeleton">
+            <div class="feed-avatar">💖</div>
+            <div class="feed-details">
+              <strong>Salman</strong> completed the quiz with <strong>10/10 Score!</strong>
+              <small>Just now • "Muhammad, you are my special person forever! ✨"</small>
+            </div>
+            <div class="feed-score-badge">10/10</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bright Sparkling Footer -->
+    <footer class="main-footer">
+      <div class="footer-sparkles">✨ ✨ ✨</div>
+      <p class="footer-quote">"Kuch log khas hotay hain, bilkul Salman jaisay!" 🌸</p>
+      <p class="footer-copyright">
+        Special Person Website &bull; Designed with infinite love for <strong>Salman & Muhammad</strong> ❤️
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="audio.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
